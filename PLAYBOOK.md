@@ -117,7 +117,7 @@ Site-wide: announcement bar, header with logo, cart drawer, a sticky Add to cart
 
 ### Step 2. Make the store's theme repo (assistant, or the owner on GitHub)
 
-1. On GitHub, open `shopify-store-template` and click **Use this template > Create a new repository**. Make it private and name it after the brand.
+1. On GitHub, open `shopify-store-template` and click **Use this template > Create a new repository**. Make it private and name it after the brand. If there's no such button, turn it on once in the repo's Settings > General > **Template repository**.
 2. Install the Claude GitHub App on the new repo, so the assistant can push to it.
 3. Fill in `CLAUDE.md` from the brief, and start `docs/HANDOFF.md`.
 4. Connect it to Shopify. In Online Store > Themes > Add theme > **Connect from GitHub**, pick the repo and the `main` branch. Shopify adds a theme named "<repo>/main".

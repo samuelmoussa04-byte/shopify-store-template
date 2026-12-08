@@ -5,7 +5,7 @@ The design and layout of the VitalCocoa store (vitalcocoa.store), ready to reuse
 ## Start a new store
 
 1. Open **`PLAYBOOK.md`** and paste it into a new Claude chat. Then answer the product brief. It walks through the whole setup: Shopify settings, the theme, the product, reviews, pages, launch and running the store.
-2. On GitHub, click **Use this template** to make a private repo for the new brand. Then connect that repo to the new Shopify store (Online Store > Themes > Add theme > Connect from GitHub).
+2. On GitHub, click **Use this template** to make a private repo for the new brand. If the button is missing, tick Settings > General > Template repository once. Then connect that repo to the new Shopify store (Online Store > Themes > Add theme > Connect from GitHub).
 3. Fill in **`CLAUDE.md`** (the rules for what the site may say), then rewrite the example wording using **`CUSTOMIZE.md`**.
 
 ## What's inside
