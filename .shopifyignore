@@ -1,0 +1,15 @@
+# Ignore directories
+refrence/
+.git/
+node_modules/
+
+# Ignore files
+.DS_Store
+.env
+.env.local
+*.log
+*.md
+content/*
+
+# Docs (not part of the theme)
+docs/

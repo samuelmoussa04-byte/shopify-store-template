@@ -1,0 +1,261 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Single-product store template",
+    "theme_version": "2.0.0",
+    "theme_author": "Store owner",
+    "theme_documentation_url": "https://github.com/samuelmoussa04-byte/shopify-store-template",
+    "theme_support_url": "https://github.com/samuelmoussa04-byte/shopify-store-template/issues"
+  },
+  {
+    "name": "Design",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_page",
+        "label": "Page background",
+        "default": "#F8F5F0"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface",
+        "default": "#FFFCF7"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#2B1A14"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Muted text",
+        "default": "#6E5A4C"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent",
+        "default": "#7A3E26"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_deep",
+        "label": "Deep accent",
+        "default": "#45271D"
+      },
+      {
+        "type": "color",
+        "id": "color_savings",
+        "label": "Savings gold",
+        "default": "#C2A15A"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_display_font",
+        "label": "Use Cormorant Garamond for large headings",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Social sharing image"
+      }
+    ]
+  },
+  {
+    "name": "Product facts",
+    "settings": [
+      {
+        "type": "product",
+        "id": "main_product",
+        "label": "Main product",
+        "info": "If empty, the first product in the store is used."
+      },
+      {
+        "type": "number",
+        "id": "flavanol_mg",
+        "label": "Cocoa flavanols per serving (mg)",
+        "default": 600
+      },
+      {
+        "type": "number",
+        "id": "total_mg",
+        "label": "Flavanols and flavonoids per serving (mg)",
+        "default": 1200
+      },
+      {
+        "type": "number",
+        "id": "servings",
+        "label": "Servings per tub",
+        "default": 50
+      },
+      {
+        "type": "text",
+        "id": "caffeine_mg",
+        "label": "Caffeine per serving (mg)",
+        "info": "Leave blank until known."
+      },
+      {
+        "type": "text",
+        "id": "serving_directions",
+        "label": "Serving directions",
+        "default": "Add one serving to 8–10 oz of hot or cold water, milk, coffee or a smoothie."
+      },
+      {
+        "type": "text",
+        "id": "old_brand_name",
+        "label": "Previous brand name"
+      },
+      {
+        "type": "text",
+        "id": "customer_proof",
+        "label": "Customer count line",
+        "info": "Keep sales records that support this number. Leave blank to hide."
+      },
+      {
+        "type": "checkbox",
+        "id": "holiday_theme",
+        "label": "Christmas look",
+        "default": false,
+        "info": "Lights, snow and holiday colors. Turn off after the holidays."
+      },
+      {
+        "type": "text",
+        "id": "sale_name",
+        "label": "Sale name",
+        "default": "Launch sale"
+      },
+      {
+        "type": "text",
+        "id": "launch_last_day",
+        "label": "Sale: last day (YYYY-MM-DD)",
+        "info": "Raise the product price the next day. Leave blank to hide."
+      },
+      {
+        "type": "number",
+        "id": "launch_later_price",
+        "label": "Price after the sale, in cents",
+        "default": 3499
+      },
+      {
+        "type": "number",
+        "id": "guarantee_days",
+        "label": "Guarantee days",
+        "default": 60
+      },
+      {
+        "type": "textarea",
+        "id": "guarantee_text",
+        "label": "Guarantee text",
+        "default": "If it isn't for you, send back any unopened items within 60 days for a full refund."
+      },
+      {
+        "type": "number",
+        "id": "free_ship_threshold",
+        "label": "Free shipping threshold (dollars)",
+        "info": "Leave blank to hide."
+      },
+      {
+        "type": "text",
+        "id": "shipping_time",
+        "label": "Shipping time",
+        "info": "Leave blank to hide."
+      },
+      {
+        "type": "checkbox",
+        "id": "ships_48h",
+        "label": "Show Ships in 48 hours",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Proof features",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Turn these on only when the documents are in hand."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_lab_results",
+        "label": "Show lab results",
+        "info": "Only turn on after the supplier's lab report or ingredient list confirms it.",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "natural_ingredients",
+        "label": "Show Made with only natural ingredients",
+        "info": "Keep the supplier's written ingredient list on file to back this up.",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "non_alkalized_confirmed",
+        "label": "Non-alkalized cocoa confirmed",
+        "info": "Only turn on after the supplier's lab report or ingredient list confirms it.",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "nothing_artificial_confirmed",
+        "label": "Nothing artificial confirmed",
+        "info": "Only turn on after the supplier's lab report or ingredient list confirms it.",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Certifications",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Badges in the scrolling strip, buy box, guarantee section and footer. Keep the supplier's lab reports, GMP certificate and FDA facility registration on file. Never call the product \"FDA approved\": the FDA does not approve supplements."
+      },
+      {
+        "type": "checkbox",
+        "id": "cert_lab_tested",
+        "label": "Show Third-party lab tested",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "cert_gmp",
+        "label": "Show GMP-certified facility",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "cert_fda_registered",
+        "label": "Show FDA-registered facility",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Email capture",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "exit_intent_enabled",
+        "label": "Exit-intent capture on desktop",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "mobile_capture_enabled",
+        "label": "Slide-in on mobile after 30 seconds",
+        "default": false
+      }
+    ]
+  }
+]

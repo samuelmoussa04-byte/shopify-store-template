@@ -1,0 +1,26 @@
+<article class="adv">
+  <p class="adv-label">Advertorial</p>
+  <h1 class="h1">Why your hot chocolate isn't doing what you think.</h1>
+  <h2 class="h2">What happens to most cocoa</h2>
+  <p>Most store cocoa is Dutched, which means it is washed in an alkali to make it darker and smoother. That process strips out most of the flavanols, so a tablespoon of regular cocoa gives about 37 to 130 mg.</p>
+  <h2 class="h2">The amount a large study used</h2>
+  <p>COSMOS followed 21,442 US adults and gave them 500 mg of cocoa flavanols a day. {{ shop.name }} has {{ settings.flavanol_mg }} mg per serving. {{ shop.name }} was not part of that study.</p>
+  <h2 class="h2">Why taste matters</h2>
+  <p>A daily habit only lasts if you enjoy it. {{ shop.name }} tastes like rich unsweetened dark chocolate, and you can sweeten it the way you like.</p>
+  <h2 class="h2">Meet {{ shop.name }}</h2>
+  <p>It is a cocoa drink powder with {{ settings.total_mg }} mg of flavanols and flavonoids per serving (including {{ settings.flavanol_mg }} mg of cocoa flavanols), {{ settings.servings }} servings per tub and 0 g sugar. {% if settings.natural_ingredients %}It is made with only natural ingredients. {% endif %}It supports healthy blood flow and circulation.*</p>
+  {%- if settings.show_lab_results -%}
+    <h2 class="h2">Metals in cocoa</h2>
+    <p>All cocoa contains trace amounts of lead and cadmium from the soil. You can see the results for each batch on our <a href="/pages/batch-results">Batch Results page</a>.</p>
+  {%- endif -%}
+  {%- capture list -%}{% render 'review-list' %}{%- endcapture -%}
+  {%- assign list = list | strip -%}
+  {%- if list != blank -%}<h2 class="h2">Customer reviews</h2>{{ list }}{%- endif -%}
+  <h2 class="h2">The guarantee</h2>
+  <p>{{ settings.guarantee_text | escape }}</p>
+  <p><a class="btn btn--blue btn--lg" href="{% render 'product-url', landing: true %}">See {{ shop.name }}</a></p>
+</article>
+
+{% schema %}
+{ "name": "Advertorial", "settings": [] }
+{% endschema %}

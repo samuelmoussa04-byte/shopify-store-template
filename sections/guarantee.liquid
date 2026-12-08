@@ -1,0 +1,21 @@
+{%- assign p = settings.main_product | default: collections.all.products.first -%}
+<section class="sec">
+  <div class="wrap split">
+    <div class="split__media">{% render 'tub-image', product: p %}</div>
+    <div>
+      <h2 class="h2">Try it with a <span class="underline">{{ settings.guarantee_days }}-day guarantee.</span></h2>
+      <p class="lede">{{ settings.guarantee_text | escape }}</p>
+      <p><a class="btn btn--blue btn--lg btn--lift" href="{% render 'product-url' %}">Shop {{ shop.name }}</a></p>
+      <ul class="ticksrow">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Free tracked US shipping</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Full refund</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Secure checkout</li>
+      </ul>
+      {% render 'cert-badges', style: 'tiles' %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Guarantee", "settings": [], "presets": [ { "name": "Guarantee" } ] }
+{% endschema %}

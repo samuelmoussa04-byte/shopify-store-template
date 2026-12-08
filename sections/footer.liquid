@@ -1,0 +1,40 @@
+{%- assign minimal = false -%}
+{%- if template.suffix == 'advertorial' or template.suffix == 'landing' -%}{%- assign minimal = true -%}{%- endif -%}
+<footer class="ftr">
+  <div class="wrap">
+    {%- unless minimal -%}
+      <div class="ftr__top">
+        <nav class="ftr__column" aria-label="Shop">
+          <h4>Shop</h4>
+          <ul><li><a href="{% render 'product-url' %}">{{ shop.name }}</a></li></ul>
+        </nav>
+        <nav class="ftr__column" aria-label="Learn">
+          <h4>Learn</h4>
+          <ul>
+            <li><a href="/pages/the-science">The Science</a></li>
+            <li><a href="/pages/about">About</a></li>
+            {%- if settings.show_lab_results -%}<li><a href="/pages/batch-results">Batch Results</a></li>{%- endif -%}
+          </ul>
+        </nav>
+        <nav class="ftr__column" aria-label="Help">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="/pages/faq">FAQ</a></li>
+            <li><a href="/pages/contact">Contact</a></li>
+            {%- for policy in shop.policies -%}{%- if policy.url != blank -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endif -%}{%- endfor -%}
+          </ul>
+        </nav>
+        <div class="ftr__column">{% render 'email-form', form_id: 'FooterEmail' %}</div>
+      </div>
+    {%- endunless -%}
+    <div class="ftr__legal">
+      {% render 'cert-badges', style: 'seals' %}
+      {% render 'fda-footnote' %}
+      <div class="ftr__bottom"><span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</span></div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{ "name": "Footer", "tag": "div", "settings": [], "enabled_on": { "groups": ["footer"] } }
+{% endschema %}

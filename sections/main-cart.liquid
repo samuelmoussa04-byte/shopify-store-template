@@ -1,0 +1,34 @@
+<section class="sec">
+  <div class="wrap narrow">
+    <h1 class="h1">Your cart</h1>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        {%- for item in cart.items -%}
+          <div class="drawer-cart__line">
+            <div>{% if item.image %}{{ item.image | image_url: width: 128 | image_tag: alt: item.product.title, loading: 'lazy' }}{% endif %}</div>
+            <div>
+              <a href="{{ item.url }}">{{ item.product.title | escape }}</a><br>
+              <span class="fine">{{ item.variant.title | escape }}</span>
+              <div class="qty" data-qty>
+                <button type="button" data-step="-" aria-label="Decrease quantity">−</button>
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+                <button type="button" data-step="+" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+            <div>{{ item.final_line_price | money }}<br><a class="fine" href="{{ item.url_to_remove }}">Remove</a></div>
+          </div>
+        {%- endfor -%}
+        <p><strong>Subtotal: {{ cart.total_price | money_with_currency }}</strong></p>
+        <p class="fine">Shipping is free in the US{% if settings.shipping_time != blank %} and takes {{ settings.shipping_time | escape }}{% endif %}. Taxes are calculated at checkout.</p>
+        <button class="btn btn--blue btn--lg" type="submit" name="checkout">Check out</button>
+      </form>
+    {%- else -%}
+      <p class="lede">Your cart is empty.</p>
+      <p><a class="btn btn--blue btn--lg" href="{% render 'product-url' %}">Shop {{ shop.name }}</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart page", "settings": [] }
+{% endschema %}

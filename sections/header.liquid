@@ -1,0 +1,50 @@
+{%- unless template.suffix == 'advertorial' -%}
+{%- assign minimal = false -%}
+{%- if template.suffix == 'landing' -%}{%- assign minimal = true -%}{%- endif -%}
+{%- capture shop_url -%}{% render 'product-url' %}{%- endcapture -%}
+{%- capture nav -%}
+  <a href="{{ shop_url | strip }}">Shop</a>
+  <a href="/pages/the-science">The Science</a>
+  <a href="/pages/faq">FAQ</a>
+  <a href="/pages/about">About</a>
+  {%- if settings.show_lab_results -%}<a href="/pages/batch-results">Batch Results</a>{%- endif -%}
+{%- endcapture -%}
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <nav class="hdr__nav" aria-label="Main">{% unless minimal %}{{ nav }}{% endunless %}</nav>
+    {%- unless minimal -%}
+      <button class="hdr__icon hdr__menu" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    {%- endunless -%}
+    <a class="logo" href="{{ routes.root_url }}">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, height: 32 }}
+      {%- else -%}
+        {{ shop.name | escape }}
+      {%- endif -%}
+    </a>
+    <div class="hdr__end">
+      {%- unless minimal -%}
+        <a class="hdr__icon" href="{{ routes.search_url }}" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></svg></a>
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="hdr__icon" href="{{ routes.account_url }}" aria-label="Account"><svg aria-hidden="true"><use href="#i-person"/></svg></a>
+        {%- endif -%}
+      {%- endunless -%}
+      <a class="hdr__icon" href="{{ routes.cart_url }}" data-cart-open aria-label="Cart">
+        <svg aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="hdr__count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+  {%- unless minimal -%}<nav class="wrap hdr__drawer" aria-label="Mobile">{{ nav }}</nav>{%- endunless -%}
+</header>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "section-header",
+  "settings": [ { "type": "image_picker", "id": "logo", "label": "Logo image" } ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

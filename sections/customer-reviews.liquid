@@ -1,0 +1,22 @@
+{%- capture list -%}{% render 'review-list' %}{%- endcapture -%}
+{%- assign list = list | strip -%}
+
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-head sec-head--center"><h2 class="h2">Customer reviews</h2></div>
+    {%- if list != blank -%}
+      <div class="reviews" data-reviews>{{ list }}</div>
+      <div class="reviews__nav">
+        <button type="button" data-reviews-prev aria-label="Previous reviews">&larr;</button>
+        <button type="button" data-reviews-next aria-label="Next reviews">&rarr;</button>
+      </div>
+    {%- elsif section.blocks.size == 0 -%}
+      <p class="reviews__empty">Customer reviews will be posted here soon.</p>
+    {%- endif -%}
+    {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Customer reviews", "settings": [], "blocks": [ { "type": "@app" } ], "presets": [ { "name": "Customer reviews" } ] }
+{% endschema %}

@@ -1,0 +1,24 @@
+{%- assign p = product | default: settings.main_product | default: collections.all.products.first -%}
+<section class="sec sec--sand" id="shop">
+  {%- if p != blank -%}
+    {% render 'buy-box', product: p, section: section %}
+    <script type="application/ld+json">{{ p | structured_data }}</script>
+  {%- else -%}
+    <div class="wrap narrow center"><p class="lede">{{ shop.name }} will be available here soon.</p></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Buy box",
+  "settings": [
+    { "type": "checkbox", "id": "app_replaces_selector", "label": "Hide the built-in tub selector (use an app block instead)", "default": false },
+    { "type": "checkbox", "id": "show_sticky", "label": "Sticky add to cart bar on mobile", "default": true }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "rating_slot", "name": "Rating app slot", "limit": 1, "settings": [ { "type": "liquid", "id": "code", "label": "Rating app code" } ] }
+  ],
+  "presets": [ { "name": "Buy box" } ]
+}
+{% endschema %}

@@ -1,0 +1,6 @@
+{
+  "sections": { "guide": { "type": "flavanol-guide", "settings": {} },
+    "s1": { "type": "about-page", "settings": {} }
+  },
+  "order": ["s1", "guide"]
+}

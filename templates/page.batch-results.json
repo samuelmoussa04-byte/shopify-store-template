@@ -1,0 +1,6 @@
+{
+  "sections": {
+    "s1": { "type": "batch-results", "settings": {} }
+  },
+  "order": ["s1"]
+}

@@ -1,0 +1,25 @@
+{%- capture items -%}
+  {%- if settings.cert_lab_tested -%}<li class="strip__cert"><svg aria-hidden="true"><use href="#i-lab"/></svg>Third-party lab tested</li>{%- endif -%}
+  <li>{{ settings.total_mg }} mg flavanols and flavonoids per serving</li>
+  {%- if settings.cert_gmp -%}<li class="strip__cert"><svg aria-hidden="true"><use href="#i-gmp"/></svg>Made in a GMP-certified facility</li>{%- endif -%}
+  <li>0 g sugar</li>
+  {%- if settings.natural_ingredients -%}<li>Made with only natural ingredients</li>{%- endif -%}
+  <li>Free US shipping</li>
+  {%- if settings.cert_fda_registered -%}<li class="strip__cert"><svg aria-hidden="true"><use href="#i-facility"/></svg>Made in an FDA-registered facility</li>{%- endif -%}
+  <li>{{ settings.servings }} servings per tub</li>
+  <li>{{ settings.guarantee_days }}-day guarantee</li>
+  <li>Rich dark chocolate taste</li>
+  <li>Mix it into water, milk, coffee or a smoothie</li>
+  {%- if settings.non_alkalized_confirmed -%}<li>Made with non-alkalized cocoa</li>{%- endif -%}
+  {%- if settings.nothing_artificial_confirmed -%}<li>Nothing artificial</li>{%- endif -%}
+{%- endcapture -%}
+<div class="strip">
+  <div class="strip__track">
+    <ul>{{ items }}{{ items }}{{ items }}</ul>
+    <ul aria-hidden="true">{{ items }}{{ items }}{{ items }}</ul>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Trust strip", "settings": [], "presets": [ { "name": "Trust strip" } ] }
+{% endschema %}
